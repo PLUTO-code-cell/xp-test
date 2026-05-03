@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>你的XP是什么？互动测试</title>
+  <style>
+    :root{
+      --bg:#f6efe9;
+      --card:#fffaf6;
+      --card2:#ffffff;
+      --text:#2d211d;
+      --muted:#7a6b64;
+      --accent:#9b4c34;
+      --accent2:#c98262;
+      --line:#ead4c7;
+      --shadow:0 18px 45px rgba(84,42,25,.12);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",Arial,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(201,130,98,.28), transparent 30%),
+        radial-gradient(circle at 85% 0%, rgba(155,76,52,.18), transparent 28%),
+        linear-gradient(135deg,#f8f1ec,#f3e5dc);
+      min-height:100vh;
+      padding:22px;
+    }
+    .wrap{max-width:930px;margin:0 auto}
+    .hero{
+      background:rgba(255,255,255,.76);
+      border:1px solid rgba(234,212,199,.8);
+      border-radius:28px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      backdrop-filter: blur(8px);
+    }
+    header{
+      padding:32px 32px 22px;
+      border-bottom:1px solid var(--line);
+      background:linear-gradient(135deg,rgba(255,250,246,.96),rgba(255,244,236,.86));
+    }
+    h1{
+      margin:0;
+      font-size:clamp(28px,5vw,46px);
+      letter-spacing:-.04em;
+      line-height:1.1;
+    }
+    .subtitle{
+      margin-top:10px;
+      color:var(--muted);
+      font-size:16px;
+      line-height:1.7;
+    }
+    .content{padding:28px 32px 34px}
+    .panel{
+      background:var(--card2);
+      border:1px solid var(--line);
+      border-radius:22px;
+      padding:24px;
+      box-shadow:0 8px 20px rgba(84,42,25,.06);
+    }
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:10px;
+      margin-top:16px;
+    }
+    .dim{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:13px 12px;
+      font-size:14px;
+      line-height:1.5;
+    }
+    .dim b{color:var(--accent)}
+    button{
+      border:0;
+      cursor:pointer;
+      border-radius:999px;
+      padding:12px 20px;
+      font-weight:800;
+      font-size:15px;
+      transition:.18s transform,.18s opacity,.18s background;
+      font-family:inherit;
+    }
+    button:hover{transform:translateY(-1px)}
+    .primary{
+      background:var(--accent);
+      color:white;
+      box-shadow:0 10px 18px rgba(155,76,52,.22);
+    }
+    .secondary{
+      background:#f0dfd4;
+      color:#5b3528;
+    }
+    .ghost{
+      background:transparent;
+      color:var(--accent);
+      border:1px solid var(--line);
+    }
+    .actions{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      align-items:center;
+      margin-top:22px;
+    }
+    .progress-wrap{
+      margin:4px 0 22px;
+    }
+    .progress-top{
+      display:flex;
+      justify-content:space-between;
+      color:var(--muted);
+      font-size:14px;
+      margin-bottom:10px;
+    }
+    .bar{
+      width:100%;
+      height:13px;
+      background:#ead9cf;
+      border-radius:999px;
+      overflow:hidden;
+    }
+    .bar > div{
+      height:100%;
+      background:linear-gradient(90deg,var(--accent),var(--accent2));
+      border-radius:999px;
+      width:0%;
+      transition:.25s width;
+    }
+    .qid{
+      color:var(--accent);
+      font-weight:900;
+      margin-bottom:8px;
+    }
+    .qtext{
+      font-size:clamp(20px,3vw,27px);
+      font-weight:900;
+      line-height:1.45;
+      letter-spacing:-.02em;
+      margin-bottom:22px;
+    }
+    .choice{
+      display:block;
+      width:100%;
+      text-align:left;
+      background:var(--card);
+      border:2px solid var(--line);
+      border-radius:20px;
+      padding:18px 18px;
+      margin:13px 0;
+      font-size:17px;
+      line-height:1.55;
+      color:var(--text);
+      box-shadow:none;
+    }
+    .choice:hover{
+      transform:none;
+      border-color:#ddb69e;
+      background:#fff4ed;
+    }
+    .choice.selected{
+      border-color:var(--accent);
+      background:#fff0e8;
+      box-shadow:0 0 0 4px rgba(155,76,52,.08);
+    }
+    .choice .tag{
+      display:inline-flex;
+      width:28px;
+      height:28px;
+      align-items:center;
+      justify-content:center;
+      border-radius:999px;
+      background:#ead6c8;
+      color:#683a2a;
+      font-weight:900;
+      margin-right:10px;
+    }
+    .result-code{
+      font-size:clamp(46px,9vw,82px);
+      line-height:1;
+      font-weight:1000;
+      color:var(--accent);
+      letter-spacing:.02em;
+      margin:4px 0 8px;
+    }
+    .result-title{
+      font-size:clamp(24px,4vw,36px);
+      font-weight:1000;
+      margin-bottom:18px;
+    }
+    .result-block{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:20px;
+      padding:18px;
+      margin:14px 0;
+      line-height:1.8;
+    }
+    .result-block h3{
+      margin:0 0 8px;
+      color:var(--accent);
+      font-size:18px;
+    }
+    .score-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:12px;
+    }
+    .score-row{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:14px;
+    }
+    .score-label{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      color:var(--muted);
+      font-weight:700;
+      margin-bottom:8px;
+    }
+    .mini-bar{
+      height:10px;
+      background:#eeded4;
+      border-radius:999px;
+      overflow:hidden;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+    }
+    .mini-left{background:var(--accent)}
+    .mini-right{background:var(--accent2)}
+    .hidden{display:none}
+    .footer-note{
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.7;
+      margin-top:18px;
+    }
+    @media (max-width:720px){
+      body{padding:12px}
+      header,.content{padding:22px 18px}
+      .grid,.score-grid{grid-template-columns:1fr}
+      .panel{padding:18px}
+    }
+    @media print{
+      body{background:white;padding:0}
+      .hero{box-shadow:none;border:0}
+      .actions,.progress-wrap,#intro .actions{display:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <header>
+        <h1>你的 XP 是什么？</h1>
+        <div class="subtitle">乙游 / 二次元恋爱取向互动测试 · 24 题 · 自动生成四字母 XP 类型</div>
+      </header>
+
+      <main class="content">
+        <section id="intro" class="panel">
+          <h2 style="margin-top:0">测试说明</h2>
+          <p>每题选 A 或 B。不要选“更正确”的，选你第一反应里 <b>更上头、更想看、更容易心动</b> 的。</p>
+          <div class="grid">
+            <div class="dim"><b>S / T</b><br>甜宠治愈 / 虐感拉扯</div>
+            <div class="dim"><b>C / R</b><br>被偏爱守护 / 强强博弈</div>
+            <div class="dim"><b>I / F</b><br>克制禁欲 / 热烈疯感</div>
+            <div class="dim"><b>L / M</b><br>现实日常 / 宿命奇幻</div>
+          </div>
+          <div class="actions">
+            <button class="primary" onclick="startQuiz()">开始测试</button>
+            <button class="ghost" onclick="showAllTypes()">查看全部类型</button>
+          </div>
+          <div class="footer-note">说明：这是娱乐向偏好测试，不是心理诊断。结果只用于帮你判断自己更容易被哪类虚构男主和剧情戳中。</div>
+        </section>
+
+        <section id="quiz" class="panel hidden">
+          <div class="progress-wrap">
+            <div class="progress-top">
+              <span id="progressText">第 1 / 24 题</span>
+              <span id="answeredText">已答 0 题</span>
+            </div>
+            <div class="bar"><div id="progressBar"></div></div>
+          </div>
+
+          <div class="qid" id="qid"></div>
+          <div class="qtext" id="qtext"></div>
+
+          <button class="choice" id="choiceA" onclick="selectChoice('A')"></button>
+          <button class="choice" id="choiceB" onclick="selectChoice('B')"></button>
+
+          <div class="actions">
+            <button class="secondary" onclick="prevQuestion()">上一题</button>
+            <button class="primary" onclick="nextQuestion()" id="nextBtn">下一题</button>
+            <button class="ghost" onclick="restart()">重新开始</button>
+          </div>
+        </section>
+
+        <section id="result" class="panel hidden">
+          <div class="result-code" id="resultCode"></div>
+          <div class="result-title" id="resultTitle"></div>
+
+          <div class="result-block">
+            <h3>你的 XP 简析</h3>
+            <div id="resultSummary"></div>
+          </div>
+
+          <div class="result-block">
+            <h3>关键词</h3>
+            <div id="resultKeywords"></div>
+          </div>
+
+          <div class="result-block">
+            <h3>毒舌总结</h3>
+            <div id="resultRoast"></div>
+          </div>
+
+          <div class="result-block">
+            <h3>分数明细</h3>
+            <div class="score-grid" id="scoreGrid"></div>
+          </div>
+
+          <div class="actions">
+            <button class="primary" onclick="restart()">重新测试</button>
+            <button class="secondary" onclick="copyResult()">复制结果</button>
+            <button class="ghost" onclick="window.print()">打印 / 保存 PDF</button>
+          </div>
+        </section>
+
+        <section id="allTypes" class="panel hidden">
+          <h2 style="margin-top:0">16 种 XP 类型速览</h2>
+          <div id="allTypesList"></div>
+          <div class="actions">
+            <button class="primary" onclick="startQuiz()">开始测试</button>
+            <button class="ghost" onclick="goIntro()">返回首页</button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+<script>
+const questions = [
+  {text:"他记得你所有小习惯，永远稳定地接住你。 vs 他明明爱你，却总有无法说出口的秘密和苦衷。", a:"稳定接住你的甜宠感", b:"爱你却有秘密和苦衷", A:"S", B:"T"},
+  {text:"你更吃“全世界都可以不信你，但他一定站在你这边”。 vs 你更吃“你们互相试探、互相拆招，谁也不完全服谁”。", a:"他一定站在你这边", b:"互相试探，互相拆招", A:"C", B:"R"},
+  {text:"他越冷静、越克制、越不轻易失控，你越想看他破防。 vs 他越直球、越危险、越不遮掩占有欲，你越容易上头。", a:"克制冷静，想看他破防", b:"直球危险，占有欲明显", A:"I", B:"F"},
+  {text:"你喜欢现实感强的设定：职场、校园、同居、日常陪伴。 vs 你喜欢命运感强的设定：前世今生、神明、末日、异世界。", a:"现实日常：职场、校园、同居", b:"宿命奇幻：前世、神明、末日", A:"L", B:"M"},
+  {text:"你喜欢恋爱里有明确安全感，最好甜得稳定。 vs 你喜欢恋爱里有痛感，最好甜之前先把你刀一下。", a:"安全感明确，甜得稳定", b:"带痛感，甜之前先刀一下", A:"S", B:"T"},
+  {text:"你最受不了的是男主不坚定，偏爱必须清清楚楚。 vs 你最受不了的是女主太弱，双方必须旗鼓相当。", a:"偏爱必须清清楚楚", b:"双方必须旗鼓相当", A:"C", B:"R"},
+  {text:"你喜欢他说话留三分，情绪藏得很深。 vs 你喜欢他说话不绕，喜欢就是喜欢，想要就是想要。", a:"情绪藏得深，说话留三分", b:"喜欢就说，想要就来", A:"I", B:"F"},
+  {text:"一起吃饭、散步、加班后接你回家，比宏大设定更动人。 vs 世界毁灭、命运重启、你是他唯一变量，比日常更上头。", a:"吃饭散步、下班接你更动人", b:"世界毁灭，你是唯一变量", A:"L", B:"M"},
+  {text:"你更想看他温柔照顾你，把爱落实到细节。 vs 你更想看他濒临崩溃，却还是不肯放手。", a:"温柔照顾，把爱落实到细节", b:"濒临崩溃也不肯放手", A:"S", B:"T"},
+  {text:"你喜欢“他保护你、纵容你、把你放在优先级第一”。 vs 你喜欢“他欣赏你的能力，甚至会把你当真正对手”。", a:"保护你、纵容你、优先选择你", b:"欣赏你的能力，把你当对手", A:"C", B:"R"},
+  {text:"他穿西装、戴眼镜、语气平稳，越禁欲越香。 vs 他野性、张扬、攻击性强，像火一样压过来。", a:"西装眼镜，禁欲克制", b:"野性张扬，攻击性强", A:"I", B:"F"},
+  {text:"你喜欢“真实生活里可能遇见他”的感觉。 vs 你喜欢“现实里绝对遇不到，所以才更带感”的感觉。", a:"真实生活里可能遇见他", b:"现实里遇不到，所以更带感", A:"L", B:"M"},
+  {text:"你喜欢轻松、温暖、可以反复回味的恋爱剧情。 vs 你喜欢误会、分离、牺牲、重逢这种情绪大起大落。", a:"轻松温暖，可反复回味", b:"误会、分离、牺牲、重逢", A:"S", B:"T"},
+  {text:"你会被“他替你处理麻烦，替你挡住风雨”打动。 vs 你会被“他知道你很强，所以从不小看你”打动。", a:"他替你挡住风雨", b:"他知道你很强，从不小看你", A:"C", B:"R"},
+  {text:"你最爱看冷静男主低声说“别逼我失控”。 vs 你最爱看疯感男主笑着说“我早就没救了”。", a:"冷静男主低声说：别逼我失控", b:"疯感男主笑着说：我早就没救了", A:"I", B:"F"},
+  {text:"你更想看现代都市里的暧昧推拉。 vs 你更想看跨越时间、阵营、身份甚至生死的爱。", a:"现代都市里的暧昧推拉", b:"跨越时间、阵营、身份甚至生死", A:"L", B:"M"},
+  {text:"你希望男主提供情绪价值，最好让你觉得“被好好爱着”。 vs 你希望男主提供情绪冲击，最好让你觉得“我完了，我又痛又爽”。", a:"被好好爱着", b:"让我失控，痛又爽", A:"S", B:"T"},
+  {text:"“他只对你特殊”是你的核心爽点。 vs “你们谁也征服不了谁，但谁也离不开谁”是你的核心爽点。", a:"他只对你特殊", b:"谁也征服不了谁，但谁也离不开谁", A:"C", B:"R"},
+  {text:"你喜欢慢热型，越压抑越有爆发力。 vs 你喜欢速燃型，一出场就带压迫感和荷尔蒙。", a:"慢热压抑，后劲很大", b:"速燃压迫，一出场就很危险", A:"I", B:"F"},
+  {text:"你喜欢约会、短信、电话、生活碎片堆出来的陪伴感。 vs 你喜欢预言、诅咒、轮回、神秘身份堆出来的宿命感。", a:"生活碎片堆出来的陪伴感", b:"预言、诅咒、轮回堆出的宿命感", A:"L", B:"M"},
+  {text:"你更吃“他让你变得安心”。 vs 你更吃“他让你变得失控”。", a:"他让你变得安心", b:"他让你变得失控", A:"S", B:"T"},
+  {text:"你喜欢男主主动兜底，哪怕你犯错他也会接住你。 vs 你喜欢男主和你针锋相对，爱意藏在对抗里。", a:"他主动兜底，犯错也接住你", b:"针锋相对，爱意藏在对抗里", A:"C", B:"R"},
+  {text:"你喜欢情绪稳定、理智强大，但只为你动摇的人。 vs 你喜欢情绪浓烈、行动直接，爱得很有侵略感的人。", a:"情绪稳定，理智强大，只为你动摇", b:"情绪浓烈，行动直接，爱得有侵略感", A:"I", B:"F"},
+  {text:"你偏爱现实恋爱：同居、职场、校园、婚恋、日常陪伴。 vs 你偏爱幻想恋爱：神明、怪物、异能、乱世、无限流。", a:"现实恋爱：同居、职场、校园、婚恋", b:"幻想恋爱：神明、怪物、异能、乱世、无限流", A:"L", B:"M"}
+];
+
+const profiles = {
+SCIL:{title:"甜宠守护型 · 克制现实派",summary:"你的 XP 是成熟稳定、情绪克制、现实陪伴感强的男主。你吃的不是大起大落，而是他永远靠谱。",keywords:"年上、医生、律师、上司、温柔克制、长期陪伴",roast:"你不是不爱刺激，你只是觉得稳定男人已经足够稀有，值得单独列为幻想生物。"},
+SCFL:{title:"甜宠守护型 · 热烈现实派",summary:"你的 XP 是阳光直球、偏爱明显、会大大方方爱你的男主。你要的是喜欢就说、想你就来。",keywords:"竹马、年下、运动系、阳光男友、直球告白、明目张胆偏爱",roast:"你的 XP 很健康，健康到在乙游里反而显得有点奢侈。"},
+SCIM:{title:"甜宠守护型 · 克制宿命派",summary:"你的 XP 是表面冷静、背后守护你很多世的宿命男主。他爱得久、忍得住、藏得深。",keywords:"神明、导师、白月光、守护者、前世今生、沉默深情",roast:"你看似爱甜宠，其实要求很高：普通人爱你不够，最好他已经为你守了三千年。"},
+SCFM:{title:"甜宠守护型 · 热烈宿命派",summary:"你的 XP 是命中注定、热烈奔赴、全世界都挡不住他爱你。大场面里的直球最能击中你。",keywords:"命定恋人、跨时空奔赴、热烈守护、唯一偏爱",roast:"普通恋爱不够，男主最好自带 BGM 和天地异象。"},
+SRIL:{title:"甜宠强强型 · 克制现实派",summary:"你的 XP 是现实题材里的势均力敌、冷静成年人爱情。你喜欢被尊重，而不是被单方面保护。",keywords:"职场强强、成年人恋爱、理性互撩、克制张力",roast:"你嘴上说想谈恋爱，实际上想找一个能和你共同完成 KPI 的灵魂搭子。"},
+SRFL:{title:"甜宠强强型 · 热烈现实派",summary:"你的 XP 是势均力敌但不阴间，互怼互撩但不伤人。你喜欢火花，但不要太虐。",keywords:"欢喜冤家、搭档恋爱、互怼、直球、并肩作战",roast:"你喜欢吵架，但只喜欢那种吵完能接吻的架。"},
+SRIM:{title:"甜宠强强型 · 克制宿命派",summary:"你的 XP 是宿命感强，但双方都清醒、强大、克制。你们是彼此的变量，也是彼此的盟友。",keywords:"双强、宿命搭档、阵营边界、克制深情、并肩破局",roast:"你不满足于他救你，你更想看你们一起把世界规则掀了。"},
+SRFM:{title:"甜宠强强型 · 热烈宿命派",summary:"你的 XP 是双强、命定、热烈、并肩发疯。你们不是躲在命运后面哭，而是直接反抗命运。",keywords:"双强奔赴、乱世搭档、热烈宿命、共同反抗世界",roast:"你的 XP 不是恋爱，是两个人组队炸副本，顺便谈个惊天动地的恋爱。"},
+TCIL:{title:"虐感守护型 · 克制现实派",summary:"你的 XP 是隐忍、错过、现实压力下的深情守护。你喜欢痛，但不是乱痛。",keywords:"隐忍、错过、白月光、现实阻隔、克制疼痛",roast:"你的 XP 是把刀磨得很优雅，然后亲手递给自己。"},
+TCFL:{title:"虐感守护型 · 热烈现实派",summary:"你的 XP 是爱得很明显，但现实就是不让你们好过。你喜欢他热烈，也喜欢他痛。",keywords:"破镜重圆、遗憾重逢、直球追妻、现实虐恋",roast:"你不是喜欢甜，你喜欢甜被现实踩碎之后，他再一片一片捡回来。"},
+TCIM:{title:"虐感守护型 · 克制宿命派",summary:"你的 XP 是宿命、牺牲、沉默守护、千年大刀。他可以不说，但必须爱得够深。",keywords:"神明陨落、前世今生、牺牲、失忆、禁忌守护",roast:"你对男主的要求很简单：可以不活，但必须爱得够惨。"},
+TCFM:{title:"虐感守护型 · 热烈宿命派",summary:"你的 XP 是命运很烂，但他爱得很疯很满。你要的不是安全降落，是坠落时他抱紧你。",keywords:"疯批守护、末日奔赴、轮回虐恋、命定 BE/HE 反复横跳",roast:"你可以被刀，但刀必须镶钻，男主必须哭得好看。"},
+TRIL:{title:"虐感强强型 · 克制现实派",summary:"你的 XP 是成年人之间的互相试探、互相克制、互相伤害。两个人都聪明，所以谁也不肯先输。",keywords:"职场对手、利益博弈、成年人拉扯、冷战、克制破防",roast:"你喜欢的不是恋爱，是两个高智商嘴硬患者互相折磨。"},
+TRFL:{title:"虐感强强型 · 热烈现实派",summary:"你的 XP 是互撩互怼互伤，但情绪浓度很高。你不怕关系不稳定，你怕关系没火花。",keywords:"欢喜冤家升级版、破镜重圆、强烈占有欲、爱恨拉扯",roast:"你不是想谈恋爱，你是想看两个人把民政局和火葬场来回刷副本。"},
+TRIM:{title:"虐感强强型 · 克制宿命派",summary:"你的 XP 是阵营对立、宿命互斩、清醒沉沦。越克制，越痛；越痛，越上头。",keywords:"权谋、阵营对立、师徒禁忌、宿敌恋人、清醒沉沦",roast:"你不满足于男主爱你，你还要求他最好有立场、有刀、有不能说的苦衷。"},
+TRFM:{title:"虐感强强型 · 热烈宿命派",summary:"你的 XP 是疯批宿命、双强互咬、爱恨同源。爱意和危险必须同时存在。",keywords:"疯批、宿敌、乱世、无限流、非人男主、相爱相杀",roast:"你的 XP 不是谈恋爱，是在火山口跳双人舞。别人嗑糖，你嗑爆炸。"}
+};
+
+let current = 0;
+let answers = new Array(questions.length).fill(null);
+
+function $(id){return document.getElementById(id)}
+function hideAll(){
+  ["intro","quiz","result","allTypes"].forEach(id => $(id).classList.add("hidden"));
+}
+function goIntro(){
+  hideAll();
+  $("intro").classList.remove("hidden");
+}
+function startQuiz(){
+  current = 0;
+  answers = new Array(questions.length).fill(null);
+  hideAll();
+  $("quiz").classList.remove("hidden");
+  renderQuestion();
+}
+function restart(){
+  goIntro();
+}
+function renderQuestion(){
+  const q = questions[current];
+  $("qid").textContent = `第 ${current + 1} 题`;
+  $("qtext").textContent = q.text;
+  $("choiceA").innerHTML = `<span class="tag">A</span>${q.a}`;
+  $("choiceB").innerHTML = `<span class="tag">B</span>${q.b}`;
+  $("choiceA").classList.toggle("selected", answers[current] === "A");
+  $("choiceB").classList.toggle("selected", answers[current] === "B");
+  $("progressText").textContent = `第 ${current + 1} / ${questions.length} 题`;
+  const answered = answers.filter(Boolean).length;
+  $("answeredText").textContent = `已答 ${answered} 题`;
+  $("progressBar").style.width = `${Math.round(current / questions.length * 100)}%`;
+  $("nextBtn").textContent = current === questions.length - 1 ? "查看结果" : "下一题";
+}
+function selectChoice(v){
+  answers[current] = v;
+  renderQuestion();
+}
+function prevQuestion(){
+  if(current > 0){
+    current--;
+    renderQuestion();
+  }
+}
+function nextQuestion(){
+  if(!answers[current]){
+    alert("请先选择一个选项。");
+    return;
+  }
+  if(current < questions.length - 1){
+    current++;
+    renderQuestion();
+  }else{
+    showResult();
+  }
+}
+function pick(left, right, scores){
+  return scores[left] >= scores[right] ? left : right;
+}
+function calc(){
+  const scores = {S:0,T:0,C:0,R:0,I:0,F:0,L:0,M:0};
+  answers.forEach((ans, i) => {
+    const letter = questions[i][ans];
+    scores[letter]++;
+  });
+  const type = pick("S","T",scores) + pick("C","R",scores) + pick("I","F",scores) + pick("L","M",scores);
+  return {type, scores, profile:profiles[type]};
+}
+function showResult(){
+  const res = calc();
+  hideAll();
+  $("result").classList.remove("hidden");
+  $("resultCode").textContent = res.type;
+  $("resultTitle").textContent = res.profile.title;
+  $("resultSummary").textContent = res.profile.summary;
+  $("resultKeywords").textContent = res.profile.keywords;
+  $("resultRoast").textContent = res.profile.roast;
+  renderScores(res.scores);
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+function scoreBlock(a,b,labelA,labelB,scores){
+  const total = scores[a] + scores[b] || 1;
+  const leftPct = Math.round(scores[a] / total * 100);
+  const rightPct = 100 - leftPct;
+  return `
+    <div class="score-row">
+      <div class="score-label">
+        <span>${labelA} ${a}：${scores[a]}</span>
+        <span>${labelB} ${b}：${scores[b]}</span>
+      </div>
+      <div class="mini-bar" style="grid-template-columns:${leftPct}fr ${rightPct}fr">
+        <div class="mini-left"></div><div class="mini-right"></div>
+      </div>
+    </div>
+  `;
+}
+function renderScores(scores){
+  $("scoreGrid").innerHTML =
+    scoreBlock("S","T","甜宠","虐感",scores) +
+    scoreBlock("C","R","守护","强强",scores) +
+    scoreBlock("I","F","克制","热烈",scores) +
+    scoreBlock("L","M","现实","宿命",scores);
+}
+function copyResult(){
+  const res = calc();
+  const text = `我的 XP 测试结果：${res.type}｜${res.profile.title}\n${res.profile.summary}\n关键词：${res.profile.keywords}\n毒舌总结：${res.profile.roast}`;
+  navigator.clipboard.writeText(text).then(() => {
+    alert("结果已复制。");
+  }).catch(() => {
+    prompt("复制下面的结果：", text);
+  });
+}
+function showAllTypes(){
+  hideAll();
+  $("allTypes").classList.remove("hidden");
+  const html = Object.entries(profiles).map(([code,p]) => `
+    <div class="result-block">
+      <h3>${code}｜${p.title}</h3>
+      <div>${p.summary}</div>
+      <div style="margin-top:8px;color:#7a6b64"><b>关键词：</b>${p.keywords}</div>
+    </div>
+  `).join("");
+  $("allTypesList").innerHTML = html;
+}
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"7939e04a4baf43c8b86a560f74aac60e","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"df358ff767b04bcd8e3e7d3b1f6f5c6e","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
